@@ -139,3 +139,25 @@
   background: var(--cat);
   vertical-align: 1px;
 }
+
+/* Troca de mês: arrastar para os lados (vertical continua rolando a página) */
+.calendar-wrap { touch-action: pan-y; }
+.calendar__filters { touch-action: pan-x pan-y; }
+
+.calendar__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 0;
+}
+.calendar__month strong { font-size: 18px; font-weight: 600; text-transform: capitalize; }
+.calendar__month .icon-btn { color: var(--muted); }
+.calendar__grid { padding-top: 8px; }
+
+@keyframes slide-next { from { transform: translateX(36px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slide-prev { from { transform: translateX(-36px); opacity: 0; } to { transform: none; opacity: 1; } }
+.calendar.slide-next .calendar__body { animation: slide-next 0.22s ease-out; }
+.calendar.slide-prev .calendar__body { animation: slide-prev 0.22s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .calendar.slide-next .calendar__body, .calendar.slide-prev .calendar__body { animation: none; }
+}

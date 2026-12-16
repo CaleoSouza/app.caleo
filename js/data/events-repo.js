@@ -37,6 +37,11 @@ export const byId = (uuid) => all(`SELECT ${COLS} FROM events WHERE uuid = ?`, [
 export const categories = () =>
   all("SELECT categoria, COUNT(*) AS total FROM events WHERE categoria <> '' GROUP BY categoria ORDER BY total DESC, categoria");
 
+export function yearRange() {
+  const row = all("SELECT MIN(substr(data_inicio, 1, 4)) AS min, MAX(substr(data_inicio, 1, 4)) AS max FROM events WHERE data_inicio <> ''")[0];
+  return { min: Number(row.min) || null, max: Number(row.max) || null };
+}
+
 // Eventos do mês, opcionalmente filtrados por categorias.
 export function inMonth(year, month, cats = []) {
   const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;

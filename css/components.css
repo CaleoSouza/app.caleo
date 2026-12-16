@@ -263,13 +263,12 @@
 .filter-row__box svg { width: 18px; height: 18px; }
 .filter-row.is-on .filter-row__box { background: var(--ink); border-color: var(--ink); color: var(--white); }
 
-.month-picker__nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.month-picker__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.month-picker__item {
-  height: 48px;
+.year-picker__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.year-picker__item {
+  height: 52px;
   border-radius: 16px;
   background: var(--surface);
+  font-size: 17px;
   font-weight: 500;
-  text-transform: capitalize;
 }
-.month-picker__item.is-on { background: var(--ink); color: var(--white); }
+.year-picker__item.is-on { background: var(--ink); color: var(--white); }

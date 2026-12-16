@@ -3,8 +3,8 @@ import { icon } from '../components/icons.js';
 import { FilterChip } from '../components/chips.js';
 import { openSheet } from '../components/sheet.js';
 import { categoriaNome } from '../data/event-model.js';
-import { categories, inMonth } from '../data/events-repo.js';
-import { hojeISO, toISO, mesNome, mesCurto, dataCurta } from '../core/format.js';
+import { categories, inMonth, yearRange } from '../data/events-repo.js';
+import { hojeISO, toISO, mesNome, dataCurta } from '../core/format.js';
 import { navigate } from '../core/router.js';
 import { feriados } from '../core/holidays.js';
 import { TIPOS, aneis, corDe } from '../core/category-colors.js';
@@ -16,7 +16,7 @@ const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; // calendá
 export function CalendarPanel() {
   const hoje = hojeISO();
   const now = new Date();
-  const s = { year: now.getFullYear(), month: now.getMonth(), cats: [], day: null, eventId: null };
+  const s = { year: now.getFullYear(), month: now.getMonth(), cats: [], day: null, eventId: null, dir: 0 };
   const el = h('section', { class: 'calendar-wrap' });
 
   function render() {
@@ -33,9 +33,10 @@ export function CalendarPanel() {
     const selected = dayEvents.find((e) => e.uuid === s.eventId);
 
     el.replaceChildren(
-      h('div', { class: 'calendar' }, topBar(), grid(byDay), slots(dayEvents)),
+      h('div', { class: 'calendar' + (s.dir ? (s.dir > 0 ? ' slide-next' : ' slide-prev') : '') }, topBar(), grid(byDay), slots(dayEvents)),
       actionBar(selected)
     );
+    s.dir = 0;
     el.querySelector('.calendar__filters .is-active')?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   }
 
@@ -64,7 +65,7 @@ export function CalendarPanel() {
     return h(
       'div',
       { class: 'calendar__top' },
-      h('button', { class: 'month-pill', onclick: openMonthPicker }, icon('calendar'), `${mesNome(s.month)} ${s.year}`),
+      h('button', { class: 'month-pill', 'aria-label': `Ano ${s.year}. Trocar ano`, onclick: openYearPicker }, icon('calendar'), s.year),
       filters
     );
   }
@@ -100,7 +101,27 @@ export function CalendarPanel() {
         )
       );
     }
-    return h('div', { class: 'calendar__body' }, g, holidayList(holidays), legend());
+    return h('div', { class: 'calendar__body' }, monthHead(), g, holidayList(holidays), legend());
+  }
+
+  // Mês atual com setas; também se troca arrastando o calendário para os lados.
+  function monthHead() {
+    return h(
+      'div',
+      { class: 'calendar__month' },
+      h('button', { class: 'icon-btn', 'aria-label': 'Mês anterior', onclick: () => changeMonth(-1) }, icon('chevronLeft')),
+      h('strong', { 'aria-live': 'polite' }, mesNome(s.month)),
+      h('button', { class: 'icon-btn', 'aria-label': 'Próximo mês', onclick: () => changeMonth(1) }, icon('chevronRight'))
+    );
+  }
+
+  function changeMonth(delta) {
+    const d = new Date(s.year, s.month + delta, 1);
+    s.year = d.getFullYear();
+    s.month = d.getMonth();
+    s.day = null;
+    s.dir = delta;
+    render();
   }
 
   // Legenda dos feriados do mês, em vermelho.
@@ -171,54 +192,49 @@ export function CalendarPanel() {
     );
   }
 
-  function openMonthPicker() {
+  function openYearPicker() {
     openSheet({
-      title: 'Escolher mês',
+      title: 'Escolher ano',
       content: (close) => {
-        const year = h('strong', { class: 'month-picker__year' }, s.year);
-        const months = h('div', { class: 'month-picker__grid' });
-        const paint = () => {
-          year.textContent = s.pickYear;
-          months.replaceChildren(
-            ...Array.from({ length: 12 }, (_, m) =>
-              h(
-                'button',
-                {
-                  class: 'month-picker__item' + (m === s.month && s.pickYear === s.year ? ' is-on' : ''),
-                  onclick: () => {
-                    s.year = s.pickYear;
-                    s.month = m;
-                    s.day = null;
-                    close();
-                    render();
-                  },
+        const { min, max } = yearRange();
+        const from = Math.min(min ?? s.year, now.getFullYear(), s.year);
+        const to = Math.max(max ?? s.year, now.getFullYear(), s.year) + 1;
+        const grid = h('div', { class: 'year-picker__grid' });
+        for (let y = from; y <= to; y++) {
+          grid.append(
+            h(
+              'button',
+              {
+                class: 'year-picker__item' + (y === s.year ? ' is-on' : ''),
+                onclick: () => {
+                  s.year = y;
+                  s.day = null;
+                  close();
+                  render();
                 },
-                mesCurto(m)
-              )
+              },
+              y
             )
           );
-        };
-        s.pickYear = s.year;
-        const step = (n) => () => {
-          s.pickYear += n;
-          paint();
-        };
-        paint();
-        return h(
-          'div',
-          { class: 'month-picker' },
-          h(
-            'div',
-            { class: 'month-picker__nav' },
-            h('button', { class: 'icon-btn', 'aria-label': 'Ano anterior', onclick: step(-1) }, icon('chevronLeft')),
-            year,
-            h('button', { class: 'icon-btn', 'aria-label': 'Próximo ano', onclick: step(1) }, icon('chevronRight'))
-          ),
-          months
-        );
+        }
+        return grid;
       },
     });
   }
+
+  // Arrastar para os lados troca o mês (toque ou mouse). Ignora a faixa de filtros, que rola sozinha.
+  let drag = null;
+  el.addEventListener('pointerdown', (ev) => {
+    drag = ev.target.closest('.calendar__filters, .booking') ? null : { x: ev.clientX, y: ev.clientY };
+  });
+  el.addEventListener('pointerup', (ev) => {
+    if (!drag) return;
+    const dx = ev.clientX - drag.x;
+    const dy = ev.clientY - drag.y;
+    drag = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) changeMonth(dx < 0 ? 1 : -1);
+  });
+  el.addEventListener('pointercancel', () => (drag = null));
 
   render();
   return el;
