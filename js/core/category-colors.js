@@ -3,7 +3,7 @@ import { normalize } from './text.js';
 
 export const TIPOS = [
   { id: 'particular', cor: '#2e7d32', nome: 'Particular' },
-  { id: 'atendimento', cor: '#ff9800', nome: 'Atendimento' },
+  { id: 'atendimento', cor: '#ef6c00', nome: 'Atendimento' },
   { id: 'reuniao', cor: '#9c27b0', nome: 'Reunião' },
   { id: 'ferias', cor: '#fbc02d', nome: 'Férias' },
   { id: 'evento', cor: '#1a73e8', nome: 'Evento' }, // demais: 15 anos, casamento, formatura…
