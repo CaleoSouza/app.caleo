@@ -94,3 +94,11 @@
 .booking__btn:disabled { opacity: 0.5; }
 
 .calendar-wrap { margin: 0 12px; }
+
+/* Domingos e feriados */
+.calendar__wd.is-red { color: #d6342c; }
+.day.is-red { color: rgba(214, 52, 44, 0.45); }
+.day.has-events.is-red { color: #d6342c; }
+.day.is-selected.is-red { color: var(--white); }
+.holidays { margin: 0; padding: 4px 20px 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #d6342c; }
+.holidays strong { font-weight: 600; }

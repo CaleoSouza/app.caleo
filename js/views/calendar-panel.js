@@ -6,9 +6,10 @@ import { categoriaNome } from '../data/event-model.js';
 import { categories, inMonth } from '../data/events-repo.js';
 import { hojeISO, toISO, mesNome, mesCurto, dataCurta } from '../core/format.js';
 import { navigate } from '../core/router.js';
+import { feriados } from '../core/holidays.js';
 import { detailPath } from '../components/event-cards.js';
 
-const WEEKDAYS = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; // calendário brasileiro: semana começa no domingo
 
 // Calendário mensal (estilo 03): mês, filtros por categoria, grade, horários e barra de ação.
 export function CalendarPanel() {
@@ -69,20 +70,24 @@ export function CalendarPanel() {
 
   function grid(byDay) {
     const first = new Date(s.year, s.month, 1);
-    const offset = (first.getDay() + 6) % 7; // semana começa na segunda
+    const offset = first.getDay();
+    const holidays = feriados(s.year);
     const total = new Date(s.year, s.month + 1, 0).getDate();
-    const g = h('div', { class: 'calendar__grid', role: 'grid' }, WEEKDAYS.map((d) => h('span', { class: 'calendar__wd' }, d)));
+    const g = h('div', { class: 'calendar__grid', role: 'grid' }, WEEKDAYS.map((d, i) => h('span', { class: 'calendar__wd' + (i === 0 ? ' is-red' : '') }, d)));
     for (let i = 0; i < offset; i++) g.append(h('span'));
     for (let d = 1; d <= total; d++) {
       const iso = toISO(s.year, s.month, d);
       const has = byDay.has(d);
+      const holiday = holidays.get(iso);
+      const red = holiday || (offset + d - 1) % 7 === 0;
       g.append(
         h(
           'button',
           {
-            class: 'day' + (has ? ' has-events' : '') + (d === s.day ? ' is-selected' : '') + (iso === hoje ? ' is-today' : ''),
+            class: 'day' + (has ? ' has-events' : '') + (d === s.day ? ' is-selected' : '') + (iso === hoje ? ' is-today' : '') + (red ? ' is-red' : ''),
+            title: holiday,
             disabled: !has,
-            'aria-label': `${d} de ${mesNome(s.month)}${has ? `, ${byDay.get(d).length} evento(s)` : ''}`,
+            'aria-label': `${d} de ${mesNome(s.month)}${holiday ? `, ${holiday}` : ''}${has ? `, ${byDay.get(d).length} evento(s)` : ''}`,
             'aria-pressed': d === s.day,
             onclick: () => {
               s.day = d;
@@ -93,7 +98,19 @@ export function CalendarPanel() {
         )
       );
     }
-    return g;
+    return h('div', { class: 'calendar__body' }, g, holidayList(holidays));
+  }
+
+  // Legenda dos feriados do mês, em vermelho.
+  function holidayList(holidays) {
+    const prefix = toISO(s.year, s.month, 1).slice(0, 8);
+    const items = [...holidays].filter(([date]) => date.startsWith(prefix));
+    if (!items.length) return null;
+    return h(
+      'ul',
+      { class: 'holidays' },
+      items.map(([date, name]) => h('li', {}, h('strong', {}, Number(date.slice(8))), ' ', name))
+    );
   }
 
   function slots(dayEvents) {
