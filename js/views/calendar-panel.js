@@ -7,6 +7,7 @@ import { categories, inMonth } from '../data/events-repo.js';
 import { hojeISO, toISO, mesNome, mesCurto, dataCurta } from '../core/format.js';
 import { navigate } from '../core/router.js';
 import { feriados } from '../core/holidays.js';
+import { TIPOS, aneis, corDe } from '../core/category-colors.js';
 import { detailPath } from '../components/event-cards.js';
 
 const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']; // calendário brasileiro: semana começa no domingo
@@ -86,6 +87,7 @@ export function CalendarPanel() {
           {
             class: 'day' + (has ? ' has-events' : '') + (d === s.day ? ' is-selected' : '') + (iso === hoje ? ' is-today' : '') + (red ? ' is-red' : ''),
             title: holiday,
+            style: has ? `--ring: ${aneis(byDay.get(d))}` : null,
             disabled: !has,
             'aria-label': `${d} de ${mesNome(s.month)}${holiday ? `, ${holiday}` : ''}${has ? `, ${byDay.get(d).length} evento(s)` : ''}`,
             'aria-pressed': d === s.day,
@@ -98,7 +100,7 @@ export function CalendarPanel() {
         )
       );
     }
-    return h('div', { class: 'calendar__body' }, g, holidayList(holidays));
+    return h('div', { class: 'calendar__body' }, g, holidayList(holidays), legend());
   }
 
   // Legenda dos feriados do mês, em vermelho.
@@ -110,6 +112,14 @@ export function CalendarPanel() {
       'ul',
       { class: 'holidays' },
       items.map(([date, name]) => h('li', {}, h('strong', {}, Number(date.slice(8))), ' ', name))
+    );
+  }
+
+  function legend() {
+    return h(
+      'ul',
+      { class: 'legend', 'aria-label': 'Legenda de cores' },
+      TIPOS.map((t) => h('li', { style: `--cat: ${t.cor}` }, t.nome))
     );
   }
 
@@ -127,6 +137,7 @@ export function CalendarPanel() {
           'button',
           {
             class: 'slot' + (e.uuid === s.eventId ? ' is-selected' : ''),
+            style: `--cat: ${corDe(e.categoria)}`,
             'aria-pressed': e.uuid === s.eventId,
             onclick: () => {
               s.eventId = e.uuid;
