@@ -1,0 +1,127 @@
+{
+  "categorias": [
+    "15 anos.jpg",
+    "aniversário adulto.jpg",
+    "Atendimento.jpg",
+    "batizado.jpg",
+    "bodas.jpg",
+    "business.jpg",
+    "casamento.jpg",
+    "chá de bebe.jpg",
+    "cobertura de evento.jpg",
+    "familia.jpg",
+    "feminina.jpg",
+    "Férias.jpg",
+    "formatura.jpg",
+    "gestante.jpg",
+    "infantil.jpg",
+    "mini sessão.jpg",
+    "Particular.jpg",
+    "pré wedding.jpg",
+    "Reunião.jpg",
+    "Sessão 15 anos.jpg"
+  ],
+  "loja": [
+    "Banners e Álbuns Envelopados - 2026.jpg",
+    "molduras e fotos.jpg",
+    "Quadros.jpg",
+    "Revelação de fotos 2026.jpg",
+    "Tabela Porcelana 2025-2026.jpg"
+  ],
+  "orcamentos": {
+    "2026": [
+      {
+        "arquivo": "Orçamento 15 Anos 2026.pdf",
+        "bytes": 1825944
+      },
+      {
+        "arquivo": "Orçamento Aniversário Adulto 2026.pdf",
+        "bytes": 968613
+      },
+      {
+        "arquivo": "Orçamento Batizado 2026.pdf",
+        "bytes": 864515
+      },
+      {
+        "arquivo": "Orçamento Bodas ou Aniversário 2026.pdf",
+        "bytes": 1030567
+      },
+      {
+        "arquivo": "Orçamento Business Session 2026.pdf",
+        "bytes": 440732
+      },
+      {
+        "arquivo": "Orçamento Casamento 2026.pdf",
+        "bytes": 2262652
+      },
+      {
+        "arquivo": "Orçamento Chá de Bebê - Fralda - Revelação 2026.pdf",
+        "bytes": 983513
+      },
+      {
+        "arquivo": "Orçamento Elopement Wedding 2026.pdf",
+        "bytes": 996101
+      },
+      {
+        "arquivo": "Orçamento Festas Infantis 2026.pdf",
+        "bytes": 954496
+      },
+      {
+        "arquivo": "Orçamento Noivado 2026.pdf",
+        "bytes": 934922
+      },
+      {
+        "arquivo": "Orçamento Recepção de Formatura 2026.pdf",
+        "bytes": 982597
+      },
+      {
+        "arquivo": "Orçamento Sessão 15 Anos 2026.pdf",
+        "bytes": 937945
+      },
+      {
+        "arquivo": "Orçamento Sessão Família 2026.pdf",
+        "bytes": 980333
+      },
+      {
+        "arquivo": "Orçamento Sessão Feminina 2026.pdf",
+        "bytes": 930877
+      },
+      {
+        "arquivo": "Orçamento Sessão Gestante 2026.pdf",
+        "bytes": 993638
+      }
+    ],
+    "2027": [
+      {
+        "arquivo": "Orçamento 15 Anos 2027.pdf",
+        "bytes": 2486714
+      },
+      {
+        "arquivo": "Orçamento Casamento 2027.pdf",
+        "bytes": 2261968
+      },
+      {
+        "arquivo": "Orçamento Festas Infantis 2027.pdf",
+        "bytes": 3892018
+      },
+      {
+        "arquivo": "Orçamento Love Session 2027.pdf",
+        "bytes": 2006073
+      },
+      {
+        "arquivo": "Orçamento Recepção de Formatura 2027.pdf",
+        "bytes": 964826
+      },
+      {
+        "arquivo": "Orçamento Sessão Gestante 2027.pdf",
+        "bytes": 2103609
+      }
+    ],
+    "2028": [
+      {
+        "arquivo": "Orçamento Casamento 2028.pdf",
+        "bytes": 2263804
+      }
+    ]
+  }
+}

@@ -5,7 +5,8 @@ import { openSheet } from './sheet.js';
 export const SCOPES = [
   { id: 'eventos', label: 'Eventos' },
   { id: 'locais', label: 'Locais' },
-  { id: 'financas', label: 'Finanças' },
+  { id: 'orcamentos', label: 'Orçamentos' },
+  { id: 'loja', label: 'Loja' },
 ];
 
 // Barra de busca + botão de filtro por categoria. Estado em `state.scopes`.

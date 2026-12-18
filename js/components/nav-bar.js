@@ -4,8 +4,8 @@ import { navigate } from '../core/router.js';
 
 const ITEMS = [
   { id: 'home', icon: 'home', label: 'Início', path: '/' },
-  { id: 'lista', icon: 'list', label: 'Lista', path: '/em-breve/lista' },
-  { id: 'favoritos', icon: 'heart', label: 'Favoritos', path: '/em-breve/favoritos' },
+  { id: 'orcamentos', icon: 'list', label: 'Orçamentos', path: '/secao/orcamentos' },
+  { id: 'loja', icon: 'store', label: 'Loja', path: '/secao/loja' },
   { id: 'menu', icon: 'grid', label: 'Menu', path: '/em-breve/menu' },
 ];
 

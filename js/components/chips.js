@@ -4,8 +4,8 @@ import { icon } from './icons.js';
 export const SECTIONS = [
   { id: 'calendario', label: 'Calendário' },
   { id: 'eventos', label: 'Eventos' },
-  { id: 'financas', label: 'Finanças' },
-  { id: 'dados', label: 'Dados' },
+  { id: 'orcamentos', label: 'Orçamentos' },
+  { id: 'loja', label: 'Loja' },
   { id: 'outros', label: 'Outros' },
 ];
 

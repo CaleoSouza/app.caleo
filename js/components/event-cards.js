@@ -1,15 +1,15 @@
 import { h } from '../core/dom.js';
 import { icon } from './icons.js';
-import { slug } from '../core/text.js';
+import { categoriaImagem } from '../data/assets.js';
 import { categoriaNome } from '../data/event-model.js';
 import { dataCurta } from '../core/format.js';
 import { navigate } from '../core/router.js';
 
-export const categoryImageUrl = (categoria) => `img/categorias/${slug(categoria) || 'outros'}.jpg`;
-
-// <img> da categoria; sem foto cadastrada cai no fundo escuro do tema.
+// <img> da categoria; sem foto cadastrada (null) cai no fundo escuro do tema.
 export function CategoryImage(categoria, className) {
-  const img = h('img', { class: className, src: categoryImageUrl(categoria), alt: '', loading: 'lazy', decoding: 'async' });
+  const src = categoriaImagem(categoria);
+  if (!src) return null;
+  const img = h('img', { class: className, src, alt: '', loading: 'lazy', decoding: 'async' });
   img.addEventListener('error', () => img.remove());
   return img;
 }

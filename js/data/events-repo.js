@@ -27,8 +27,11 @@ export async function syncEvents() {
 
 export const countEvents = () => all('SELECT COUNT(*) AS n FROM events')[0].n;
 
-export const upcoming = (fromISO, limit = 12) =>
-  all(`SELECT ${COLS} FROM events WHERE data_inicio >= ? ${ORDER} LIMIT ?`, [fromISO, limit]);
+// Próximos eventos a partir de uma data, podendo excluir categorias (ex.: férias no banner da Home).
+export function upcoming(fromISO, limit = 12, exclude = []) {
+  const notIn = exclude.length ? ` AND categoria NOT IN (${exclude.map(() => '?').join(',')})` : '';
+  return all(`SELECT ${COLS} FROM events WHERE data_inicio >= ?${notIn} ${ORDER} LIMIT ?`, [fromISO, ...exclude, limit]);
+}
 
 export const listAll = () => all(`SELECT ${COLS} FROM events ${ORDER}`);
 
@@ -50,7 +53,7 @@ export function inMonth(year, month, cats = []) {
 }
 
 // Busca por qualquer palavra, ignorando acentos/pontuação/caixa.
-// scopes: 'eventos' (título, descrição, categoria) | 'locais' | 'financas' (ainda sem dados).
+// scopes: 'eventos' (título, descrição, categoria) | 'locais'. Orçamentos e loja são buscados em assets.js.
 export function search(query, scopes) {
   const toks = tokens(query);
   if (!toks.length) return [];

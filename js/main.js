@@ -1,6 +1,7 @@
 import { route, start } from './core/router.js';
 import { openDb } from './data/db.js';
 import { countEvents, syncEvents } from './data/events-repo.js';
+import { loadAssets } from './data/assets.js';
 import { HomeView } from './views/home.js';
 import { DetailView } from './views/detail.js';
 import { SoonView } from './views/soon.js';
@@ -26,7 +27,7 @@ function showStatus(text) {
 
 async function boot() {
   showStatus('Carregando…');
-  await openDb();
+  await Promise.all([openDb(), loadAssets()]);
 
   route('/', () => views.home);
   route('/secao/:id', () => views.section);
