@@ -2,7 +2,7 @@
 // O manifesto é gerado por tools/gerar-manifesto.mjs.
 import { normalize, tokens } from '../core/text.js';
 
-let manifesto = { categorias: [], loja: [], orcamentos: {} };
+let manifesto = { categorias: [], loja: [], capas: [], albuns: [], orcamentos: {} };
 let categoriasIdx = [];
 const cacheImagem = new Map();
 
@@ -40,6 +40,19 @@ export function categoriaImagem(categoria) {
 
 export const loja = () =>
   manifesto.loja.map((arquivo) => ({ arquivo, nome: semExtensao(arquivo), url: url('loja', arquivo) }));
+
+// "capa-01.png" => "Capa 01"; "album-05.jpg" => "Álbum 05"
+const nomePortfolio = (arquivo) =>
+  semExtensao(arquivo)
+    .replace(/[-_]+/g, ' ')
+    .replace(/^album/i, 'Álbum')
+    .replace(/^./, (c) => c.toUpperCase());
+
+const portfolio = (pasta, arquivos = []) =>
+  arquivos.map((arquivo) => ({ arquivo, nome: nomePortfolio(arquivo), url: url(pasta, arquivo) }));
+
+export const capas = () => portfolio('capas', manifesto.capas);
+export const albuns = () => portfolio('albuns', manifesto.albuns);
 
 export const anosOrcamentos = () => Object.keys(manifesto.orcamentos).sort();
 

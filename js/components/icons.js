@@ -20,6 +20,11 @@ export const icons = {
   download: svg('<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>'),
   share: svg('<path d="M12 15V4M8 7.5 12 3.5l4 4M6 11H5.5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H18"/>'),
   external: svg('<path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 14v4.5a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1H10"/>'),
+  whatsapp: svg('<path d="M4 20l1.2-4.2A8.2 8.2 0 1 1 8.3 19L4 20z"/><path d="M9.4 8.9c.1 2.5 3.1 5.4 5.7 5.7l1.2-1.3-2-1.2-.9.7c-.9-.4-1.8-1.3-2.3-2.3l.7-.9-1.2-1.9z"/>'),
+  mail: svg('<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/>'),
+  instagram: svg('<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.9" cy="7.1" r=".6"/>'),
+  facebook: svg('<path d="M14.5 20.5v-8h2.6l.5-3h-3.1V7.8c0-.9.4-1.3 1.3-1.3h1.8V3.9a15 15 0 0 0-2.3-.2c-2.2 0-3.5 1.3-3.5 3.6v2.2H9v3h2.5v8"/>'),
+  building: svg('<path d="M5 20V5.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V20M15 10h3a1 1 0 0 1 1 1v9M3.5 20h17M8.5 8.5h3M8.5 12h3M8.5 15.5h3"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
 };
 

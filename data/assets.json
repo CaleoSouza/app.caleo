@@ -28,6 +28,36 @@
     "Revelação de fotos 2026.jpg",
     "Tabela Porcelana 2025-2026.jpg"
   ],
+  "capas": [
+    "capa-01.png",
+    "capa-05.png",
+    "capa-09.png",
+    "capa-11.png",
+    "capa-12.png",
+    "capa-13.png",
+    "capa-14.png",
+    "capa-15.png",
+    "capa-17.png",
+    "capa-18.png",
+    "capa-19.png",
+    "capa-22.png",
+    "capa-24.png",
+    "capa-25.png"
+  ],
+  "albuns": [
+    "album-01.jpg",
+    "album-02.jpg",
+    "album-05.jpg",
+    "album-06.jpg",
+    "album-07.jpg",
+    "album-10.jpg",
+    "album-11.jpg",
+    "album-12.jpg",
+    "album-13.jpg",
+    "album-14.jpg",
+    "album-15.jpg",
+    "album-16.jpg"
+  ],
   "orcamentos": {
     "2026": [
       {

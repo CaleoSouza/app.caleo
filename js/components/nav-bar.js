@@ -6,7 +6,7 @@ const ITEMS = [
   { id: 'home', icon: 'home', label: 'Início', path: '/' },
   { id: 'orcamentos', icon: 'list', label: 'Orçamentos', path: '/secao/orcamentos' },
   { id: 'loja', icon: 'store', label: 'Loja', path: '/secao/loja' },
-  { id: 'menu', icon: 'grid', label: 'Menu', path: '/em-breve/menu' },
+  { id: 'menu', icon: 'grid', label: 'Menu', path: '/menu' },
 ];
 
 export function NavBar({ active = 'home' }) {

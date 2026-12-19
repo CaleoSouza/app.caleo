@@ -31,6 +31,8 @@ if (existsSync(dirOrc)) {
 const manifesto = {
   categorias: arquivos('img/categorias', IMAGENS),
   loja: arquivos('img/loja', IMAGENS),
+  capas: arquivos('img/capas', IMAGENS),
+  albuns: arquivos('img/albuns', IMAGENS),
   orcamentos,
 };
 
@@ -38,5 +40,6 @@ mkdirSync(join(raiz, 'data'), { recursive: true });
 writeFileSync(join(raiz, 'data', 'assets.json'), JSON.stringify(manifesto, null, 2) + '\n');
 console.log(
   `assets.json: ${manifesto.categorias.length} categorias, ${manifesto.loja.length} itens de loja, ` +
+    `${manifesto.capas.length} capas, ${manifesto.albuns.length} álbuns, ` +
     `${Object.values(orcamentos).flat().length} orçamentos em ${Object.keys(orcamentos).length} ano(s)`
 );

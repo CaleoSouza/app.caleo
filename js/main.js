@@ -4,7 +4,7 @@ import { countEvents, syncEvents } from './data/events-repo.js';
 import { loadAssets } from './data/assets.js';
 import { HomeView } from './views/home.js';
 import { DetailView } from './views/detail.js';
-import { SoonView } from './views/soon.js';
+import { MenuView } from './views/menu.js';
 
 const app = document.getElementById('app');
 let current = { handler: null, params: null };
@@ -13,7 +13,7 @@ const views = {
   home: () => HomeView(),
   section: ({ id }) => HomeView({ section: id }),
   detail: DetailView,
-  soon: SoonView,
+  menu: MenuView,
 };
 
 function mount(view, params) {
@@ -32,7 +32,7 @@ async function boot() {
   route('/', () => views.home);
   route('/secao/:id', () => views.section);
   route('/evento/:id', () => views.detail);
-  route('/em-breve/:nome', () => views.soon);
+  route('/menu', () => views.menu);
 
   const render = () => current.handler && mount(current.handler, current.params);
   const begin = () =>
